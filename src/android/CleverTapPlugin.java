@@ -2358,8 +2358,8 @@ public class CleverTapPlugin extends CordovaPlugin implements SyncListener, InAp
 
     private boolean isDeepLinkValid(Uri data) {
         String link = Uri.decode(data.toString());
-        String patternString = "[{}\\[\\]()\"';]|javascript";
-        Pattern pattern = Pattern.compile(patternString);
+        String patternString = "[{}\\[\\]()\"';`\\\\]|javascript";
+        Pattern pattern = Pattern.compile(patternString, Pattern.CASE_INSENSITIVE);
         Matcher matcher = pattern.matcher(link);
         return !matcher.find();
     }
