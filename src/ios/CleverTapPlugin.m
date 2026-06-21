@@ -431,9 +431,12 @@ static NSMutableDictionary *allVariables;
 }
 
 - (void)handleDeepLink:(NSURL *)url {
-    
-    NSString *js = [NSString stringWithFormat:@"cordova.fireDocumentEvent('onDeepLink', {'deeplink':'%@'});", url.description];
-    [self.commandDelegate evalJs:js];
+
+    NSString *jsonString = [self _dictToJson:@{@"deeplink": url.absoluteString}];
+    if (jsonString != nil) {
+        NSString *js = [NSString stringWithFormat:@"cordova.fireDocumentEvent('onDeepLink', %@);", jsonString];
+        [self.commandDelegate evalJs:js];
+    }
 }
 
 - (void)createNotification:(CDVInvokedUrlCommand *)command {
